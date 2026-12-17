@@ -120,7 +120,7 @@ SDMs describe climatic suitability, not guaranteed presence. They do not capture
 If you use this work, please cite the data sources listed in `docs/data_sources.md` and this repository.
 
 ```
-<Your Name> (2026). Refugia: climate refugia mapping for Turkey's endemic species.
+<Aslı Sena Mercimek> (2026). Refugia: climate refugia mapping for Turkey's endemic species.
 https://github.com/<your-username>/refugia
 ```
 
