@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables / secrets
+.env
+.env.local
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data and generated outputs (preserve directory placeholders)
+data/*
+!data/.gitkeep
+!data/raw/
+data/raw/*
+!data/raw/gbif/
+data/raw/gbif/*
+!data/raw/gbif/.gitkeep
+!data/raw/worldclim/
+data/raw/worldclim/*
+!data/raw/worldclim/.gitkeep
+!data/raw/boundaries/
+data/raw/boundaries/*
+!data/raw/boundaries/.gitkeep
+!data/interim/
+data/interim/*
+!data/interim/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+!outputs/maps/
+outputs/maps/*
+!outputs/maps/.gitkeep
+!outputs/tables/
+outputs/tables/*
+!outputs/tables/.gitkeep
+!outputs/models/
+outputs/models/*
+!outputs/models/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

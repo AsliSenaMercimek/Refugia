@@ -1,0 +1,12 @@
+# Candidate Turkish endemic species and their GBIF taxonKeys.
+# Populate and finalize during Milestone 2 (Species selection and data).
+
+candidates: []
+  # Example entry:
+  # - id: liquidambar_orientalis
+  #   scientific_name: Liquidambar orientalis
+  #   common_name_tr: Anadolu sığla ağacı
+  #   common_name_en: Oriental sweetgum
+  #   taxon_key: 3152825
+  #   group: plant
+  #   notes: Relict endemic of SW Anatolia

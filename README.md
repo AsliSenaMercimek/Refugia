@@ -77,8 +77,8 @@ refugia/
 ## Getting started
 
 ```bash
-git clone https://github.com/<your-username>/refugia.git
-cd refugia
+git clone https://github.com/AsliSenaMercimek/Refugia.git
+cd Refugia
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -120,8 +120,8 @@ SDMs describe climatic suitability, not guaranteed presence. They do not capture
 If you use this work, please cite the data sources listed in `docs/data_sources.md` and this repository.
 
 ```
-<Aslı Sena Mercimek> (2026). Refugia: climate refugia mapping for Turkey's endemic species.
-https://github.com/<your-username>/refugia
+Aslı Sena Mercimek (2026). Refugia: climate refugia mapping for Turkey's endemic species.
+https://github.com/AsliSenaMercimek/Refugia
 ```
 
 ## License
