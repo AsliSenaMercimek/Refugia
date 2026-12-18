@@ -7,12 +7,20 @@ from pathlib import Path
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build modeling dataset under data/processed/.")
+    parser = argparse.ArgumentParser(
+        description="Build species-scoped modeling dataset under data/processed/<species>/."
+    )
     parser.add_argument(
         "--config",
         type=Path,
         default=Path("configs/config.yaml"),
         help="Path to the project configuration YAML file.",
+    )
+    parser.add_argument(
+        "--species",
+        type=str,
+        default=None,
+        help="Species name or slug from config.yaml (defaults to all configured species).",
     )
     return parser.parse_args()
 

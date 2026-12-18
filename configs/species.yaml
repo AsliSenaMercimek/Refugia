@@ -1,8 +1,24 @@
 metadata:
   query_date: '2026-12-18'
-  taxon_group: Vascular plants (Tracheophyta)
+  taxon_group: Vascular plants (Tracheophyta) — Turkey endemics only
   gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
-  selection_status: 'TBD — awaiting user decision (Issue #4)'
+  selection_status: 'Selected collaboratively with user (Issue #4)'
+  selected_species:
+    name: Salvia absconditiflora
+    slug: salvia_absconditiflora
+    usage_key: 3886619
+    synonyms:
+      - Salvia cryptantha Montbret & Aucher
+      - Salvia cryptantha Montbret & Aucher ex Benth.
+  selection_rationale: >-
+    10 Türkiye endemiği damarlı bitki adayı arasında ~100+ benzersiz konum hedefine
+    ulaşan tek türdür (233 temiz doğal TR kaydı; 0.05° gridde 95, WorldClim 2.5 dk
+    hücrelerinde 98, 30 sn hücrelerinde 138 benzersiz konum). Taksonomisi temizdir
+    (usageKey 3886619, yalnızca S. cryptantha sinonimi), İç/Orta Anadolu'yu kapsayan
+    yayılış kutusu (36.89-40.87°N, 30.04-40.50°E) anlamlı bir iklim zarfı oluşturur.
+    iNaturalist (%79.4) ve Pl@ntNet (%12.4) baskınlığı ile 1970-2000 dönem uyumsuzluğu
+    docs/limitations.md'de belgelenmiş olup mekânsal thinning ve hedef-grup arka plan
+    örneklemesi ile ele alınacaktır.
 candidates:
 - query_name: Salvia absconditiflora
   accepted_name: Salvia absconditiflora Greuter & Burdet

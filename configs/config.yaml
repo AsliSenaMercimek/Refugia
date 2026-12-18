@@ -1,4 +1,9 @@
-species: ""
+species:
+  - name: "Salvia absconditiflora"
+    slug: "salvia_absconditiflora"
+    usage_key: 3886619
+    synonyms:
+      - "Salvia cryptantha"
 
 spatial:
   resolution: "2.5m"

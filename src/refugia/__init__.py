@@ -6,6 +6,7 @@ from refugia.config import (
     CVConfig,
     RefugiaConfig,
     SpatialConfig,
+    SpeciesConfig,
     load_config,
 )
 
@@ -15,6 +16,7 @@ __all__ = [
     "CVConfig",
     "RefugiaConfig",
     "SpatialConfig",
+    "SpeciesConfig",
     "load_config",
 ]
 __version__ = "0.1.0"

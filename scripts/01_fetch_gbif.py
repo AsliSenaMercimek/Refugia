@@ -1,4 +1,4 @@
-"""Download GBIF occurrence records for the configured species and save DOI metadata."""
+"""Download GBIF occurrence records for a configured species and save DOI metadata."""
 
 from __future__ import annotations
 
@@ -13,6 +13,12 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("configs/config.yaml"),
         help="Path to the project configuration YAML file.",
+    )
+    parser.add_argument(
+        "--species",
+        type=str,
+        default=None,
+        help="Species name or slug from config.yaml (defaults to all configured species).",
     )
     return parser.parse_args()
 
