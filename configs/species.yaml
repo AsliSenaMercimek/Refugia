@@ -1,2 +1,495 @@
-# Candidate Turkish endemic species (to be selected collaboratively in Issue #4).
-candidates: []
+metadata:
+  query_date: '2026-12-18'
+  taxon_group: Vascular plants (Tracheophyta)
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  selection_status: 'TBD — awaiting user decision (Issue #4)'
+candidates:
+- query_name: Salvia absconditiflora
+  accepted_name: Salvia absconditiflora Greuter & Burdet
+  usage_key: '3886619'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 2
+  synonyms_sample:
+  - Salvia cryptantha Montbret & Aucher
+  - Salvia cryptantha Montbret & Aucher ex Benth.
+  origin: added
+  source: Added candidate; Güner et al. (2012) Türkiye Bitkileri Listesi (syn. Salvia cryptantha); Davis
+    (1982) Flora of Turkey Vol. 7
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 371
+    with_coord_no_geo_issue: 241
+    wild_tr_clean: 233
+    cultivated_or_excluded_removed: 7
+    unique_locations_0_05deg_tr: 95
+  countries_coord:
+    TR: 238
+    US: 2
+    PK: 1
+  basis_of_record_coord:
+    HUMAN_OBSERVATION: 228
+    PRESERVED_SPECIMEN: 13
+  years_wild_tr:
+    min: 1989
+    max: 2026
+    with_year: 232
+    post_1970: 232
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 185
+    percent: 79.4
+  - datasetKey: 14d5676a-2c54-4f94-9023-1e8dcd822aa0
+    title: Pl@ntNet automatically identified occurrences
+    count: 29
+    percent: 12.4
+  - datasetKey: fc474e64-a4d5-497b-a4f8-2926501b71fc
+    title: Floranatolica Community-Validated Observations from Türkiye
+    count: 5
+    percent: 2.1
+  bbox_wild_tr:
+    lat_min: 36.887
+    lat_max: 40.87
+    lon_min: 30.036
+    lon_max: 40.5
+  warnings:
+  - Hedef ~100'e çok yakın (95 benzersiz konum)
+  - TR dışı koordinatlı kayıtlar (US:2, PK:1)
+  - 'Tek kaynak baskınlığı: iNaturalist Research-grade Observat (%79.4)'
+  - 1 kayıtta yıl bilgisi eksik
+- query_name: Salvia hypargeia
+  accepted_name: Salvia hypargeia Fisch. & C.A.Mey.
+  usage_key: '3899840'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 0
+  synonyms_sample: []
+  origin: added
+  source: Added candidate; Güner et al. (2012) Türkiye Bitkileri Listesi; Hedge in Davis (1982) Flora
+    of Turkey Vol. 7
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 129
+    with_coord_no_geo_issue: 38
+    wild_tr_clean: 38
+    cultivated_or_excluded_removed: 0
+    unique_locations_0_05deg_tr: 30
+  countries_coord:
+    TR: 38
+  basis_of_record_coord:
+    HUMAN_OBSERVATION: 35
+    PRESERVED_SPECIMEN: 3
+  years_wild_tr:
+    min: 1989
+    max: 2026
+    with_year: 37
+    post_1970: 37
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 33
+    percent: 86.8
+  - datasetKey: fc474e64-a4d5-497b-a4f8-2926501b71fc
+    title: Floranatolica Community-Validated Observations from Türkiye
+    count: 2
+    percent: 5.3
+  - datasetKey: 834a4794-f762-11e1-a439-00145eb45e9a
+    title: Colección de plantas vasculares del herbario de la Universitat de València (VAL)
+    count: 1
+    percent: 2.6
+  bbox_wild_tr:
+    lat_min: 36.974
+    lat_max: 41.27
+    lon_min: 32.117
+    lon_max: 38.432
+  warnings:
+  - Düşük benzersiz konum (30 < 50 asgari eşik)
+  - 'Tek kaynak baskınlığı: iNaturalist Research-grade Observat (%86.8)'
+  - 1 kayıtta yıl bilgisi eksik
+- query_name: Crocus ancyrensis
+  accepted_name: Crocus ancyrensis (Herb.) Maw
+  usage_key: '2747842'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 1
+  synonyms_sample:
+  - Crocus reticulatus var. ancyrensis Herb.
+  origin: added
+  source: Added candidate; Güner et al. (2012) Türkiye Bitkileri Listesi; Mathew in Davis (1984) Flora
+    of Turkey Vol. 8
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 224
+    with_coord_no_geo_issue: 52
+    wild_tr_clean: 34
+    cultivated_or_excluded_removed: 5
+    unique_locations_0_05deg_tr: 30
+  countries_coord:
+    TR: 35
+    NL: 8
+    GB: 7
+    DE: 2
+  basis_of_record_coord:
+    HUMAN_OBSERVATION: 44
+    PRESERVED_SPECIMEN: 7
+    LIVING_SPECIMEN: 1
+  years_wild_tr:
+    min: 1889
+    max: 2026
+    with_year: 34
+    post_1970: 31
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 27
+    percent: 79.4
+  - datasetKey: 5d47cb09-3ef2-477d-a539-dd7f6955aefd
+    title: Herbarium GAT
+    count: 4
+    percent: 11.8
+  - datasetKey: 6e2b9ea6-4468-42b9-8d47-ebac908ce370
+    title: Erbario generale del Museo di Storia naturale di Firenze | General Herbarium of the Natural
+      History Museum of Florence
+    count: 3
+    percent: 8.8
+  bbox_wild_tr:
+    lat_min: 38.537
+    lat_max: 40.805
+    lon_min: 31.11
+    lon_max: 37.089
+  warnings:
+  - Düşük benzersiz konum (30 < 50 asgari eşik)
+  - TR dışı koordinatlı kayıtlar (NL:8, GB:7, DE:2)
+  - 'Tek kaynak baskınlığı: iNaturalist Research-grade Observat (%79.4)'
+- query_name: Ebenus laguroides
+  accepted_name: Ebenus laguroides Boiss.
+  usage_key: '7302164'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 9
+  synonyms_sample:
+  - Ebenidium monbrettii (Jaub. & Spach) Kuntze
+  - Ebenus cilicica Schott & Kotschy
+  - Ebenus cilicica Schott & Kotschy ex Boiss.
+  - Ebenus laguroides subsp. cilicica (Boiss.) Ponert
+  - Ebenus laguroides var. cilicica (Boiss.) Bornm.
+  origin: added
+  source: Added candidate; Güner et al. (2012) Türkiye Bitkileri Listesi; Huber-Morath in Davis (1970)
+    Flora of Turkey Vol. 3
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 232
+    with_coord_no_geo_issue: 43
+    wild_tr_clean: 41
+    cultivated_or_excluded_removed: 0
+    unique_locations_0_05deg_tr: 29
+  countries_coord:
+    TR: 41
+    SY: 2
+  basis_of_record_coord:
+    PRESERVED_SPECIMEN: 24
+    HUMAN_OBSERVATION: 19
+  years_wild_tr:
+    min: 1889
+    max: 2026
+    with_year: 41
+    post_1970: 31
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 18
+    percent: 43.9
+  - datasetKey: aab0cf80-0c64-11dd-84d1-b8a03c50a862
+    title: Lund University Biological Museum - Botanical collection (LD)
+    count: 12
+    percent: 29.3
+  - datasetKey: 8575f23e-f762-11e1-a439-00145eb45e9a
+    title: PonTaurus collection
+    count: 5
+    percent: 12.2
+  bbox_wild_tr:
+    lat_min: 36.974
+    lat_max: 39.805
+    lon_min: 28.8
+    lon_max: 39.512
+  warnings:
+  - Düşük benzersiz konum (29 < 50 asgari eşik)
+  - TR dışı koordinatlı kayıtlar (SY:2)
+- query_name: Cyclamen cilicium
+  accepted_name: Cyclamen cilicium Boiss. & Heldr.
+  usage_key: '7127370'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 2
+  synonyms_sample:
+  - Cyclamen cilicium f. album R.Frank & Koenen
+  - Cyclamen cilicium f. cilicium
+  origin: added
+  source: Added candidate; Güner et al. (2012) Türkiye Bitkileri Listesi; Meikle in Davis (1978) Flora
+    of Turkey Vol. 6
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 200
+    with_coord_no_geo_issue: 41
+    wild_tr_clean: 40
+    cultivated_or_excluded_removed: 1
+    unique_locations_0_05deg_tr: 28
+  countries_coord:
+    TR: 40
+    SE: 1
+  basis_of_record_coord:
+    HUMAN_OBSERVATION: 38
+    PRESERVED_SPECIMEN: 2
+    LIVING_SPECIMEN: 1
+  years_wild_tr:
+    min: 2006
+    max: 2026
+    with_year: 40
+    post_1970: 40
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 38
+    percent: 95.0
+  - datasetKey: 7bd65a7a-f762-11e1-a439-00145eb45e9a
+    title: Tropicos MO Specimen Data
+    count: 2
+    percent: 5.0
+  bbox_wild_tr:
+    lat_min: 36.471
+    lat_max: 37.573
+    lon_min: 30.986
+    lon_max: 36.236
+  warnings:
+  - Düşük benzersiz konum (28 < 50 asgari eşik)
+  - TR dışı koordinatlı kayıtlar (SE:1)
+  - 'Tek kaynak baskınlığı: iNaturalist Research-grade Observat (%95.0)'
+- query_name: Abies nordmanniana subsp. equi-trojani
+  accepted_name: Abies nordmanniana subsp. equi-trojani (Asch. & Sint. ex Boiss.) Coode & Cullen
+  usage_key: '2685553'
+  rank: SUBSPECIES
+  match_type: EXACT
+  synonyms_count: 14
+  synonyms_sample:
+  - Abies alba subsp. equi-trojani (Asch. & Sint. ex Boiss.) Asch. & Graebn.
+  - Abies bornmuelleriana Mattf.
+  - Abies cephalonica var. graeca (Fraas) T.S.Liu
+  - Abies equi-trojani (Asch. & Sint. ex Boiss.) Mattf.
+  - Abies nordmanniana subsp. bornmuelleriana (Mattf.) Coode & Cullen
+  origin: starting
+  source: User starting list; Güner et al. (2012) Türkiye Bitkileri Listesi; Coode & Cullen in Davis (1965)
+    Flora of Turkey Vol. 1
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 515
+    with_coord_no_geo_issue: 260
+    wild_tr_clean: 47
+    cultivated_or_excluded_removed: 17
+    unique_locations_0_05deg_tr: 27
+  countries_coord:
+    SE: 174
+    TR: 52
+    FR: 14
+    DE: 8
+    US: 4
+    NZ: 3
+    BE: 2
+    LU: 2
+    EE: 1
+  basis_of_record_coord:
+    PRESERVED_SPECIMEN: 155
+    HUMAN_OBSERVATION: 99
+    LIVING_SPECIMEN: 4
+    OCCURRENCE: 2
+  years_wild_tr:
+    min: 1883
+    max: 2026
+    with_year: 45
+    post_1970: 22
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 15
+    percent: 31.9
+  - datasetKey: cd6e21c8-9e8a-493a-8a76-fbf7862069e5
+    title: Royal Botanic Gardens, Kew - Herbarium Specimens
+    count: 9
+    percent: 19.1
+  - datasetKey: aab0cf80-0c64-11dd-84d1-b8a03c50a862
+    title: Lund University Biological Museum - Botanical collection (LD)
+    count: 7
+    percent: 14.9
+  bbox_wild_tr:
+    lat_min: 39.568
+    lat_max: 41.749
+    lon_min: 26.619
+    lon_max: 39.511
+  warnings:
+  - Düşük benzersiz konum (27 < 50 asgari eşik)
+  - TR dışı koordinatlı kayıtlar (SE:174, FR:14, DE:8, US:4)
+  - 'Alt tür taksonomi karışıklığı: GBIF Backbone A. bornmuelleriana''yı sinonim sayıyor; çok sayıda Avrupa/botanik
+    bahçe kaydı (SE:174)'
+  - 2 kayıtta yıl bilgisi eksik
+  - 1970 sonrası kayıt az (22)
+- query_name: Quercus vulcanica
+  accepted_name: Quercus vulcanica Boiss. & Heldr. ex Kotschy
+  usage_key: '2880047'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 1
+  synonyms_sample:
+  - Quercus vulcanica Boiss. & Heldr.
+  origin: starting
+  source: User starting list; Güner et al. (2012) Türkiye Bitkileri Listesi; Davis (1982) Flora of Turkey
+    Vol. 7
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 59
+    with_coord_no_geo_issue: 40
+    wild_tr_clean: 37
+    cultivated_or_excluded_removed: 2
+    unique_locations_0_05deg_tr: 17
+  countries_coord:
+    TR: 38
+    RO: 1
+    SY: 1
+  basis_of_record_coord:
+    HUMAN_OBSERVATION: 16
+    MATERIAL_SAMPLE: 12
+    PRESERVED_SPECIMEN: 12
+  years_wild_tr:
+    min: 2017
+    max: 2026
+    with_year: 15
+    post_1970: 15
+  top3_datasets_wild_tr:
+  - datasetKey: 50c9509d-22c7-4a22-a47d-8c48425ef4a7
+    title: iNaturalist Research-grade Observations
+    count: 15
+    percent: 40.5
+  - datasetKey: 040c5662-da76-4782-a48e-cdea1892d14c
+    title: International Barcode of Life project (iBOL)
+    count: 12
+    percent: 32.4
+  - datasetKey: d8cd16ba-bb74-4420-821e-083f2bac17c2
+    title: INSDC Sequences
+    count: 10
+    percent: 27.0
+  bbox_wild_tr:
+    lat_min: 37.39
+    lat_max: 40.409
+    lon_min: 30.233
+    lon_max: 35.569
+  warnings:
+  - Düşük benzersiz konum (17 < 50 asgari eşik)
+  - TR dışı koordinatlı kayıtlar (RO:1, SY:1)
+  - 22 kayıtta yıl bilgisi eksik
+  - 1970 sonrası kayıt az (15)
+- query_name: Ferulago glareosa
+  accepted_name: Ferulago glareosa Kandemir & Hedge
+  usage_key: '3635626'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 0
+  synonyms_sample: []
+  origin: starting
+  source: 'User starting list; Kandemir & Hedge (2007) Willdenowia 37: 253–257; Güner et al. (2012)'
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 5
+    with_coord_no_geo_issue: 4
+    wild_tr_clean: 4
+    cultivated_or_excluded_removed: 0
+    unique_locations_0_05deg_tr: 1
+  countries_coord:
+    TR: 4
+  basis_of_record_coord:
+    PRESERVED_SPECIMEN: 4
+  years_wild_tr:
+    min: 2005
+    max: 2021
+    with_year: 4
+    post_1970: 4
+  top3_datasets_wild_tr:
+  - datasetKey: 902c8fe7-8f38-45b0-854e-c324fed36303
+    title: Moscow University Herbarium (MW)
+    count: 2
+    percent: 50.0
+  - datasetKey: bf2a4bf0-5f31-11de-b67e-b8a03c50a862
+    title: Edinburgh (E) Herbarium Specimens
+    count: 2
+    percent: 50.0
+  bbox_wild_tr:
+    lat_min: 39.65
+    lat_max: 39.66
+    lon_min: 39.331
+    lon_max: 39.338
+  warnings:
+  - Düşük benzersiz konum (1 < 50 asgari eşik)
+  - 1970 sonrası kayıt az (4)
+- query_name: Origanum minutiflorum
+  accepted_name: Origanum minutiflorum O.Schwarz & P.H.Davis
+  usage_key: '3894315'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 0
+  synonyms_sample: []
+  origin: starting
+  source: User starting list; Güner et al. (2012) Türkiye Bitkileri Listesi; Davis (1982) Flora of Turkey
+    Vol. 7
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 22
+    with_coord_no_geo_issue: 0
+    wild_tr_clean: 0
+    cultivated_or_excluded_removed: 0
+    unique_locations_0_05deg_tr: 0
+  countries_coord: {}
+  basis_of_record_coord: {}
+  years_wild_tr:
+    min: null
+    max: null
+    with_year: 0
+    post_1970: 0
+  top3_datasets_wild_tr: []
+  bbox_wild_tr: null
+  warnings:
+  - GBIF'te koordinatlı ve geospatial hatasız TR kaydı yok
+- query_name: Campanula yaltirikii
+  accepted_name: Campanula yaltirikii H.Duman
+  usage_key: '5411521'
+  rank: SPECIES
+  match_type: EXACT
+  synonyms_count: 0
+  synonyms_sample: []
+  origin: starting
+  source: 'User starting list; Duman (1999) Edinburgh J. Bot. 56(3): 355–360; Güner et al. (2012)'
+  query_date: '2026-12-18'
+  gbif_checklist: GBIF Backbone Taxonomy (d7dddbf4-2cf0-4f39-9b2a-bb099caae36c)
+  counts:
+    total: 2
+    with_coord_no_geo_issue: 0
+    wild_tr_clean: 0
+    cultivated_or_excluded_removed: 0
+    unique_locations_0_05deg_tr: 0
+  countries_coord: {}
+  basis_of_record_coord: {}
+  years_wild_tr:
+    min: null
+    max: null
+    with_year: 0
+    post_1970: 0
+  top3_datasets_wild_tr: []
+  bbox_wild_tr: null
+  warnings:
+  - GBIF'te koordinatlı ve geospatial hatasız TR kaydı yok
