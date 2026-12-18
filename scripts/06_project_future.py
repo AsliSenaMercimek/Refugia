@@ -1,14 +1,25 @@
-"""Step 06: Project habitat suitability across CMIP6 GCMs/SSPs with extrapolation masking."""
+"""Project fitted SDMs onto CMIP6 future scenarios and compute extrapolation masks."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Project habitat suitability under CMIP6.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[06_project_future] SSPs: {cfg.climate.ssps}, GCMs: {cfg.climate.gcms}")
-    raise NotImplementedError("Implement future climate projection in Milestone 5.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issues #18 and #19.")
 
 
 if __name__ == "__main__":

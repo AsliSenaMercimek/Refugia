@@ -1,18 +1,24 @@
-"""Climate refugia identification and conservation priority overlay."""
+"""Climate refugia identification and protected-area conservation priority overlay."""
 
 from __future__ import annotations
 
-import numpy as np
+from pathlib import Path
+from typing import Any
+
+
+def compute_area_change(
+    present_map: Any,
+    future_maps: list[Any],
+    threshold: float,
+) -> dict[str, Any]:
+    """Compute gained, lost, and stable suitable area (km2) with uncertainty ranges."""
+    raise NotImplementedError("Area change analysis will be implemented in Issue #20.")
 
 
 def identify_refugia(
-    present_suitable: np.ndarray,
-    future_suitable_stack: np.ndarray,
-    *,
-    min_agreement: float = 0.75,
-) -> np.ndarray:
-    """Identify pixels suitable in present and in >= min_agreement fraction of future scenarios."""
-    if future_suitable_stack.ndim < 2:
-        raise ValueError("future_suitable_stack must have scenario axis 0.")
-    agreement = np.mean(future_suitable_stack.astype(float), axis=0)
-    return present_suitable.astype(bool) & (agreement >= min_agreement)
+    present_map: Any,
+    future_maps: list[Any],
+    protected_areas_path: str | Path | None = None,
+) -> Any:
+    """Identify stable climate refugia and optionally overlay protected areas."""
+    raise NotImplementedError("Refugia and priority analysis will be implemented in Issue #21.")

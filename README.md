@@ -35,7 +35,8 @@ Endemic species live only in a limited area. As the climate warms, their suitabl
 |---|---|---|
 | Species occurrences | [GBIF](https://www.gbif.org) | Each download is recorded with its DOI |
 | Climate (present and future) | [WorldClim 2.1](https://worldclim.org) | 19 bioclimatic variables, CMIP6 downscaled |
-| Country boundary | `TBD` | See `docs/data_sources.md` |
+| Country boundary | `TBD` | Natural Earth / geoBoundaries / GADM candidates (Issue #6); see `docs/data_sources.md` |
+| Protected areas | [WDPA (Protected Planet)](https://www.protectedplanet.net/) | Non-commercial, no redistribution; raw files excluded (Issue #21) |
 
 Licenses and citations are listed in [`docs/data_sources.md`](docs/data_sources.md).
 
@@ -100,14 +101,14 @@ Or step by step: `python scripts/01_fetch_gbif.py` through `08_make_report.py`.
 
 ## Roadmap
 
-Development is tracked with GitHub issues in five milestones:
+Development is tracked with GitHub issues in six milestones (`M0`–`M5`):
 
-1. Setup
-2. Species selection and data
-3. Cleaning and exploration
-4. Modeling
-5. Future projection and refugia analysis
-6. Outputs and publication
+- **M0:** Setup
+- **M1:** Species selection and data
+- **M2:** Cleaning and exploration
+- **M3:** Modeling
+- **M4:** Future projection
+- **M5:** Outputs and publication
 
 Full list: [`docs/ISSUES.md`](docs/ISSUES.md)
 

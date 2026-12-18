@@ -1,14 +1,25 @@
-"""Step 05: Train SDMs with spatial block cross-validation and build ensemble."""
+"""Train Logistic Regression, Random Forest, XGBoost, and ensemble SDMs with spatial block CV."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train and spatially validate SDMs.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[05_train_models] Algorithms: {cfg.modeling.algorithms}")
-    raise NotImplementedError("Implement SDM training and spatial CV in Milestone 4.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issues #14, #15, and #16.")
 
 
 if __name__ == "__main__":

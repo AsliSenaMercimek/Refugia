@@ -1,12 +1,16 @@
-"""Mapping and figure generation helpers for Refugia."""
+"""Publication-quality maps, diagnostic figures, and interactive visualizations."""
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 
-def ensure_output_dir(path: str | Path) -> Path:
-    """Ensure the parent directory for a figure/map output exists."""
-    out = Path(path)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    return out
+def plot_suitability_map(raster_path: str | Path, output_path: str | Path, title: str) -> Path:
+    """Render a habitat suitability or refugia map with consistent styling and attribution."""
+    raise NotImplementedError("Map rendering will be implemented in Issue #22.")
+
+
+def plot_response_curves(model: Any, feature_names: list[str], output_path: str | Path) -> Path:
+    """Plot variable importance and partial dependence response curves."""
+    raise NotImplementedError("Model interpretation plots will be implemented in Issue #17.")

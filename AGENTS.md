@@ -1,30 +1,22 @@
-# AGENTS.md — Refugia Project Context & Rules
+# AGENTS.md — Refugia Project Context & Principles
 
 ## Project Overview
-**Refugia** (*Kalan Yurt*) maps climate refugia for Turkey's endemic species using Species Distribution Models (SDMs) built from GBIF occurrence records and WorldClim 2.1 / CMIP6 climate projections.
+**Refugia** (*Kalan Yurt: Endemik türler için iklim değişimi altında kararlı yaşam alanı haritası — Türkiye*) builds species distribution models (SDMs) for Turkey's endemic species using GBIF occurrence records (`pygbif`) and WorldClim 2.1 / CMIP6 climate projections to identify climate refugia and conservation priorities.
 
-## Repository Layout
-- `configs/` — YAML configuration (`config.yaml`, `species.yaml`). Never hardcode species, paths, scenarios, or random seeds in code.
-- `data/` — Local data storage (`raw/`, `interim/`, `processed/`). Not tracked by git.
-- `src/refugia/` — Core Python package (reusable, tested library code).
-- `scripts/` — Numbered, reproducible pipeline entrypoints (`01_fetch_gbif.py` through `08_make_report.py`).
-- `notebooks/` — Exploratory analysis, diagnostics, and figure prototyping.
-- `tests/` — Pytest unit and integration tests.
-- `outputs/` — Generated maps, tables, and serialized models. Not tracked by git.
-- `app/` — Optional Streamlit interactive map.
-- `docs/` — Methodology, data sources, limitations, and issue tracking.
-
-## Scientific & Methodological Rules
-1. **No random train/test splits for spatial data.** Always use spatial block cross-validation (`src/refugia/validation.py`) to avoid spatial autocorrelation inflating metrics.
-2. **Always record GBIF download DOIs** and metadata alongside raw occurrence downloads.
-3. **Mitigate sampling bias** via spatial thinning and target-group (or bias-aware) background sampling.
-4. **Screen collinearity** (correlation + VIF) before fitting models; keep an ecologically interpretable bioclimatic feature set.
-5. **Quantify uncertainty** across multiple GCMs and SSPs (never report a single climate model run as definitive).
-6. **Flag extrapolation** (e.g., MESS / clamping diagnostics) where future climates fall outside the training environmental space.
-7. **Reproducibility:** Pin random seeds via `configs/config.yaml`.
+## Scientific & Methodological Principles
+1. **Spatial block cross-validation only:** Never use random train/test splits for spatial data; always use spatial block cross-validation to prevent spatial autocorrelation from inflating evaluation metrics.
+2. **Sampling bias mitigation:** Apply spatial thinning and target-group background sampling to mitigate opportunistic citizen-science sampling bias.
+3. **Config-driven parameters:** All parameters (species, spatial resolution, climate periods, SSPs, GCMs, CV folds, random seed) must come from `configs/config.yaml`; never hardcode them in code.
+4. **Provenance & DOI logging:** Every data download must record its source, download date, and (for GBIF) DOI metadata.
+5. **Collaborative species selection:** Target species selection is done together with the user; never pick a species unilaterally.
+6. **No premature heavy runs:** Do not download large climate/occurrence files or train models during setup/scaffolding phases.
+7. **WDPA licensing restriction:** Raw WDPA (Protected Planet) files must NEVER be committed to the repository; commercial use and redistribution are prohibited, and UNEP-WCMC & IUCN citation is mandatory.
+8. **No fabricated numbers:** Never invent results, metrics, or statistics in `README.md` or docs; leave unknown values as `TBD`.
+9. **Verify APIs:** Never guess unfamiliar library APIs (e.g., `pygbif`, `rasterio`, `geopandas`); check documentation or ask.
+10. **Stay in scope:** Do not add unrequested features, extra dependencies, or unrequested folders.
 
 ## Engineering Rules
-- Target Python `>=3.11`, `src/` layout, package name `refugia`.
-- Format and lint with `ruff`; test with `pytest`.
-- Never commit secrets (`.env`), raw/processed datasets (`data/`), or generated artifacts (`outputs/`).
-- Keep functions modular, type-annotated, and covered by unit tests in `tests/`.
+- Python `>=3.11`, `src/` layout, package name `refugia`.
+- Lint with `ruff`, test with `pytest`.
+- Never commit `.env`, `data/` contents, or `outputs/` contents.
+- At the end of each step, concisely summarize what was done, which files were created/updated, and what comes next.

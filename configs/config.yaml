@@ -1,52 +1,22 @@
-project:
-  name: refugia
-  seed: 42
-  country_iso: TR
-  crs: EPSG:4326
+species: ""
 
-species:
-  # Active target species key from configs/species.yaml (TBD during species selection)
-  target: TBD
-
-paths:
-  raw_gbif: data/raw/gbif
-  raw_worldclim: data/raw/worldclim
-  raw_boundaries: data/raw/boundaries
-  interim: data/interim
-  processed: data/processed
-  outputs_maps: outputs/maps
-  outputs_tables: outputs/tables
-  outputs_models: outputs/models
-
-cleaning:
-  max_coordinate_uncertainty_m: 10000
-  min_year: 1970
-  thinning_distance_km: 5.0
+spatial:
+  resolution: "2.5m"
+  crs: "EPSG:4326"
+  country_iso: "TR"
 
 climate:
-  resolution: "2.5m"
-  baseline_period: "1970-2000"
-  future_periods:
+  present: "1970-2000"
+  future:
     - "2041-2060"
     - "2061-2080"
-  ssps:
-    - "ssp245"
-    - "ssp585"
-  gcms:
-    - "ACCESS-CM2"
-    - "EC-Earth3-Veg"
-    - "MIROC6"
-    - "MPI-ESM1-2-HR"
+  ssp:
+    - 126
+    - 245
+    - 585
+  gcm: []
 
-features:
-  max_correlation: 0.7
-  max_vif: 5.0
+cv:
+  n_folds: 5
 
-modeling:
-  n_background: 10000
-  spatial_block_folds: 5
-  algorithms:
-    - logistic_regression
-    - random_forest
-    - xgboost
-  suitability_threshold_method: max_tss
+seed: 42

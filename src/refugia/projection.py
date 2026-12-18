@@ -1,16 +1,16 @@
-"""Future climate scenario projection and extrapolation (MESS) diagnostics."""
+"""Future CMIP6 habitat suitability projection and extrapolation diagnostics."""
 
 from __future__ import annotations
 
-import numpy as np
+from pathlib import Path
+from typing import Any
 
 
-def compute_extrapolation_mask(
-    train_features: np.ndarray,
-    future_features: np.ndarray,
-) -> np.ndarray:
-    """Return boolean mask where True indicates future climate lies outside training range."""
-    mins = np.nanmin(train_features, axis=0)
-    maxs = np.nanmax(train_features, axis=0)
-    outside = (future_features < mins) | (future_features > maxs)
-    return np.any(outside, axis=1)
+def project_scenario(model: Any, raster_stack: list[Path], output_path: str | Path) -> Path:
+    """Project fitted SDM suitability onto a future GCM x SSP climate raster stack."""
+    raise NotImplementedError("Scenario projection will be implemented in Issue #18.")
+
+
+def compute_extrapolation_mask(train_env: Any, future_env: Any) -> Any:
+    """Flag pixels where future climate conditions fall outside the training range."""
+    raise NotImplementedError("Extrapolation analysis will be implemented in Issue #19.")

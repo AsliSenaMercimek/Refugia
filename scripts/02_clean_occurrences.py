@@ -1,14 +1,25 @@
-"""Step 02: Clean occurrence coordinates, deduplicate, and apply spatial thinning."""
+"""Clean raw GBIF occurrence records and apply spatial thinning."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Clean and spatially thin GBIF occurrences.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[02_clean_occurrences] Thinning distance: {cfg.cleaning.thinning_distance_km} km")
-    raise NotImplementedError("Implement occurrence cleaning pipeline in Milestone 3.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issues #8 and #9.")
 
 
 if __name__ == "__main__":

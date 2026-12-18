@@ -1,14 +1,25 @@
-"""Step 04: Sample background points, extract bioclimatic features, and run VIF screening."""
+"""Generate background points, extract predictors, screen collinearity, and save model table."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build modeling dataset under data/processed/.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[04_build_dataset] Background points: {cfg.modeling.n_background}")
-    raise NotImplementedError("Implement modeling dataset builder in Milestone 3/4.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issues #11, #12, and #13.")
 
 
 if __name__ == "__main__":

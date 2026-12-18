@@ -1,14 +1,25 @@
-"""Step 07: Compute stable climate refugia and conservation priority overlays."""
+"""Compute suitable area change, stable climate refugia, and protected-area priority overlays."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run refugia and conservation priority analysis.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[07_refugia_analysis] Outputs dir: {cfg.paths.outputs_maps}")
-    raise NotImplementedError("Implement refugia and protected-area overlay in Milestone 5.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issues #20 and #21.")
 
 
 if __name__ == "__main__":

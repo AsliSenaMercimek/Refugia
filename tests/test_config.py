@@ -1,21 +1,87 @@
-"""Tests for configuration loading and validation."""
+"""Unit tests for refugia.config loading and validation."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from refugia.config import RefugiaConfig, load_config, load_species_catalog
+import pytest
+
+from refugia.config import ConfigError, RefugiaConfig, load_config
 
 
-def test_load_default_config() -> None:
+def test_load_valid_project_config() -> None:
     cfg = load_config(Path("configs/config.yaml"))
     assert isinstance(cfg, RefugiaConfig)
-    assert cfg.project.name == "refugia"
-    assert cfg.project.country_iso == "TR"
-    assert cfg.modeling.spatial_block_folds >= 2
-    assert len(cfg.climate.ssps) >= 1
+    assert cfg.species == ""
+    assert cfg.spatial.resolution == "2.5m"
+    assert cfg.climate.present == "1970-2000"
+    assert cfg.climate.future == ["2041-2060", "2061-2080"]
+    assert cfg.climate.ssp == [126, 245, 585]
+    assert cfg.climate.gcm == []
+    assert cfg.cv.n_folds == 5
+    assert cfg.seed == 42
 
 
-def test_load_species_catalog_empty_allowed() -> None:
-    species = load_species_catalog(Path("configs/species.yaml"))
-    assert isinstance(species, list)
+def test_missing_required_field_raises_config_error(tmp_path: Path) -> None:
+    bad_cfg = tmp_path / "missing_seed.yaml"
+    bad_cfg.write_text(
+        """
+species: ""
+spatial:
+  resolution: "2.5m"
+climate:
+  present: "1970-2000"
+  future: ["2041-2060"]
+  ssp: [245]
+  gcm: []
+cv:
+  n_folds: 5
+""".strip(),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="seed"):
+        load_config(bad_cfg)
+
+
+def test_invalid_field_type_raises_config_error(tmp_path: Path) -> None:
+    bad_cfg = tmp_path / "bad_type.yaml"
+    bad_cfg.write_text(
+        """
+species: ""
+spatial:
+  resolution: "2.5m"
+climate:
+  present: "1970-2000"
+  future: ["2041-2060"]
+  ssp: ["ssp245"]
+  gcm: []
+cv:
+  n_folds: 5
+seed: 42
+""".strip(),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="climate.ssp"):
+        load_config(bad_cfg)
+
+
+def test_invalid_n_folds_raises_config_error(tmp_path: Path) -> None:
+    bad_cfg = tmp_path / "bad_folds.yaml"
+    bad_cfg.write_text(
+        """
+species: ""
+spatial:
+  resolution: "2.5m"
+climate:
+  present: "1970-2000"
+  future: ["2041-2060"]
+  ssp: [245]
+  gcm: []
+cv:
+  n_folds: 1
+seed: 42
+""".strip(),
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="cv.n_folds"):
+        load_config(bad_cfg)

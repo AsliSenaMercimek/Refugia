@@ -1,100 +1,157 @@
-"""Configuration loading and validation using Pydantic."""
+"""Configuration loading and validation for Refugia."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, Field
 
 
-class ProjectConfig(BaseModel):
-    name: str = "refugia"
-    seed: int = 42
-    country_iso: str = "TR"
+class ConfigError(ValueError):
+    """Raised when configs/config.yaml is missing required fields or has invalid types."""
+
+
+@dataclass(frozen=True)
+class SpatialConfig:
+    resolution: str
     crs: str = "EPSG:4326"
+    country_iso: str = "TR"
 
 
-class SpeciesSelectionConfig(BaseModel):
-    target: str = "TBD"
+@dataclass(frozen=True)
+class ClimateConfig:
+    present: str
+    future: list[str]
+    ssp: list[int]
+    gcm: list[str]
 
 
-class PathsConfig(BaseModel):
-    raw_gbif: Path = Path("data/raw/gbif")
-    raw_worldclim: Path = Path("data/raw/worldclim")
-    raw_boundaries: Path = Path("data/raw/boundaries")
-    interim: Path = Path("data/interim")
-    processed: Path = Path("data/processed")
-    outputs_maps: Path = Path("outputs/maps")
-    outputs_tables: Path = Path("outputs/tables")
-    outputs_models: Path = Path("outputs/models")
+@dataclass(frozen=True)
+class CVConfig:
+    n_folds: int
 
 
-class CleaningConfig(BaseModel):
-    max_coordinate_uncertainty_m: float = Field(default=10000.0, ge=0.0)
-    min_year: int = Field(default=1970, ge=1800)
-    thinning_distance_km: float = Field(default=5.0, ge=0.0)
+@dataclass(frozen=True)
+class RefugiaConfig:
+    species: str
+    spatial: SpatialConfig
+    climate: ClimateConfig
+    cv: CVConfig
+    seed: int
 
 
-class ClimateConfig(BaseModel):
-    resolution: str = "2.5m"
-    baseline_period: str = "1970-2000"
-    future_periods: list[str] = Field(default_factory=lambda: ["2041-2060", "2061-2080"])
-    ssps: list[str] = Field(default_factory=lambda: ["ssp245", "ssp585"])
-    gcms: list[str] = Field(
-        default_factory=lambda: ["ACCESS-CM2", "EC-Earth3-Veg", "MIROC6", "MPI-ESM1-2-HR"]
-    )
+def _require_key(mapping: dict[str, Any], key: str, section: str) -> Any:
+    if key not in mapping:
+        prefix = f"{section}." if section else ""
+        raise ConfigError(f"Missing required configuration field: '{prefix}{key}'")
+    return mapping[key]
 
 
-class FeaturesConfig(BaseModel):
-    max_correlation: float = Field(default=0.7, gt=0.0, le=1.0)
-    max_vif: float = Field(default=5.0, gt=1.0)
+def _require_mapping(value: Any, name: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ConfigError(
+            f"Configuration field '{name}' must be a mapping (dict), got {type(value).__name__}."
+        )
+    return value
 
 
-class ModelingConfig(BaseModel):
-    n_background: int = Field(default=10000, gt=0)
-    spatial_block_folds: int = Field(default=5, ge=2)
-    algorithms: list[str] = Field(
-        default_factory=lambda: ["logistic_regression", "random_forest", "xgboost"]
-    )
-    suitability_threshold_method: str = "max_tss"
+def _require_str(value: Any, name: str) -> str:
+    if not isinstance(value, str):
+        raise ConfigError(
+            f"Configuration field '{name}' must be a string, got {type(value).__name__}."
+        )
+    return value
 
 
-class RefugiaConfig(BaseModel):
-    project: ProjectConfig = Field(default_factory=ProjectConfig)
-    species: SpeciesSelectionConfig = Field(default_factory=SpeciesSelectionConfig)
-    paths: PathsConfig = Field(default_factory=PathsConfig)
-    cleaning: CleaningConfig = Field(default_factory=CleaningConfig)
-    climate: ClimateConfig = Field(default_factory=ClimateConfig)
-    features: FeaturesConfig = Field(default_factory=FeaturesConfig)
-    modeling: ModelingConfig = Field(default_factory=ModelingConfig)
+def _require_int(value: Any, name: str) -> int:
+    # Note: bool is a subclass of int in Python, so reject bool explicitly.
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ConfigError(
+            f"Configuration field '{name}' must be an integer, got {type(value).__name__}."
+        )
+    return value
 
 
-class SpeciesEntry(BaseModel):
-    id: str
-    scientific_name: str
-    taxon_key: int
-    common_name_tr: str | None = None
-    common_name_en: str | None = None
-    group: str | None = None
-    notes: str | None = None
-
-
-def _read_yaml(path: Path) -> dict[str, Any]:
-    with path.open("r", encoding="utf-8") as fh:
-        data = yaml.safe_load(fh)
-    return data or {}
+def _require_list_of(value: Any, elem_type: type, name: str) -> list[Any]:
+    if not isinstance(value, list):
+        raise ConfigError(
+            f"Configuration field '{name}' must be a list, got {type(value).__name__}."
+        )
+    for idx, item in enumerate(value):
+        if elem_type is int and isinstance(item, bool):
+            raise ConfigError(
+                f"Configuration field '{name}[{idx}]' must be an int, got bool."
+            )
+        if not isinstance(item, elem_type):
+            raise ConfigError(
+                f"Configuration field '{name}[{idx}]' must be {elem_type.__name__}, "
+                f"got {type(item).__name__}."
+            )
+    return value
 
 
 def load_config(path: str | Path = "configs/config.yaml") -> RefugiaConfig:
-    """Load and validate the main project YAML configuration."""
-    raw = _read_yaml(Path(path))
-    return RefugiaConfig.model_validate(raw)
+    """Load and validate the project YAML configuration file.
 
+    Parameters
+    ----------
+    path:
+        Path to the YAML configuration file.
 
-def load_species_catalog(path: str | Path = "configs/species.yaml") -> list[SpeciesEntry]:
-    """Load candidate species entries from species.yaml."""
-    raw = _read_yaml(Path(path))
-    candidates = raw.get("candidates") or []
-    return [SpeciesEntry.model_validate(item) for item in candidates]
+    Returns
+    -------
+    RefugiaConfig
+        Validated configuration dataclass instance.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the configuration file does not exist.
+    ConfigError
+        If required fields are missing or have invalid types/values.
+    """
+    cfg_path = Path(path)
+    if not cfg_path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {cfg_path}")
+
+    with cfg_path.open("r", encoding="utf-8") as fh:
+        raw = yaml.safe_load(fh)
+
+    if not isinstance(raw, dict):
+        raise ConfigError("Top-level configuration must be a YAML mapping.")
+
+    species_raw = _require_key(raw, "species", "")
+    species = "" if species_raw is None else _require_str(species_raw, "species")
+
+    spatial_raw = _require_mapping(_require_key(raw, "spatial", ""), "spatial")
+    resolution = _require_str(
+        _require_key(spatial_raw, "resolution", "spatial"),
+        "spatial.resolution",
+    )
+    crs = _require_str(spatial_raw.get("crs", "EPSG:4326"), "spatial.crs")
+    country_iso = _require_str(spatial_raw.get("country_iso", "TR"), "spatial.country_iso")
+
+    climate_raw = _require_mapping(_require_key(raw, "climate", ""), "climate")
+    present = _require_str(_require_key(climate_raw, "present", "climate"), "climate.present")
+    future = _require_list_of(
+        _require_key(climate_raw, "future", "climate"), str, "climate.future"
+    )
+    ssp = _require_list_of(_require_key(climate_raw, "ssp", "climate"), int, "climate.ssp")
+    gcm = _require_list_of(_require_key(climate_raw, "gcm", "climate"), str, "climate.gcm")
+
+    cv_raw = _require_mapping(_require_key(raw, "cv", ""), "cv")
+    n_folds = _require_int(_require_key(cv_raw, "n_folds", "cv"), "cv.n_folds")
+    if n_folds < 2:
+        raise ConfigError(f"Configuration field 'cv.n_folds' must be >= 2, got {n_folds}.")
+
+    seed = _require_int(_require_key(raw, "seed", ""), "seed")
+
+    return RefugiaConfig(
+        species=species,
+        spatial=SpatialConfig(resolution=resolution, crs=crs, country_iso=country_iso),
+        climate=ClimateConfig(present=present, future=future, ssp=ssp, gcm=gcm),
+        cv=CVConfig(n_folds=n_folds),
+        seed=seed,
+    )

@@ -1,14 +1,25 @@
-"""Step 08: Generate publication-ready maps, summary tables, and report artifacts."""
+"""Generate final publication maps, summary tables, and report outputs."""
 
 from __future__ import annotations
 
-from refugia.config import load_config
+import argparse
+from pathlib import Path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Generate final maps and summary tables.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("configs/config.yaml"),
+        help="Path to the project configuration YAML file.",
+    )
+    return parser.parse_args()
 
 
 def main() -> None:
-    cfg = load_config()
-    print(f"[08_make_report] Tables dir: {cfg.paths.outputs_tables}")
-    raise NotImplementedError("Implement report generation in Milestone 6.")
+    _ = parse_args()
+    raise NotImplementedError("Implemented in Issue #22.")
 
 
 if __name__ == "__main__":
