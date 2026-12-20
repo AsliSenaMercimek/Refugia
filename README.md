@@ -35,7 +35,7 @@ Endemic species live only in a limited area. As the climate warms, their suitabl
 |---|---|---|
 | Species occurrences | [GBIF](https://www.gbif.org) | Each download is recorded with its DOI |
 | Climate (present and future) | [WorldClim 2.1](https://worldclim.org) | 19 bioclimatic variables, CMIP6 downscaled |
-| Country boundary | `TBD` | Natural Earth / geoBoundaries / GADM candidates (Issue #6); see `docs/data_sources.md` |
+| Country boundary | [geoBoundaries (`gbOpen`)](https://www.geoboundaries.org/) | `TUR-ADM0-4540299` (CC BY-SA 2.0 / OSM); see `docs/data_sources.md` |
 | Protected areas | [WDPA (Protected Planet)](https://www.protectedplanet.net/) | Non-commercial, no redistribution; raw files excluded (Issue #21) |
 
 Licenses and citations are listed in [`docs/data_sources.md`](docs/data_sources.md).
